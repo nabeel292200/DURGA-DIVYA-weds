@@ -633,10 +633,10 @@
   }
 
   /* ---------------------------------------------------------
-     8 · Countdown  ·  27 Jan 2027, 10:00 IST
+     8 · Countdown  ·  27 Jan 2027, 22:00 IST
      --------------------------------------------------------- */
   (function countdown() {
-    var target = new Date('2027-01-27T10:00:00+05:30').getTime();
+    var target = new Date('2027-01-27T22:00:00+05:30').getTime();
     var d = document.getElementById('cdD'),
         h = document.getElementById('cdH'),
         m = document.getElementById('cdM'),
