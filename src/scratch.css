@@ -1,0 +1,54 @@
+/* Scratch-to-reveal date card + flower celebration */
+.scratch{
+  margin-top:clamp(10px,2.4%,18px);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scratch-card{
+  position:relative;
+  width:clamp(250px,74vw,340px);
+  height:clamp(78px,20vw,92px);
+  border-radius:14px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#FFFBF1,#F6EFE2);
+  border:1.5px solid #C1962F;
+  box-shadow:0 10px 28px -12px rgba(74,19,28,.45),0 0 0 4px rgba(255,246,220,.55);
+}
+.scratch-date{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  text-align:center;
+}
+.scratch-date__day{
+  font-family:var(--f-title,Georgia,serif);
+  font-size:clamp(11px,3vw,13px);letter-spacing:.3em;text-transform:uppercase;color:#C1962F;
+}
+.scratch-date__main{
+  font-family:var(--f-display,Georgia,serif);font-weight:600;
+  font-size:clamp(24px,7vw,32px);line-height:1.05;color:#8B1A2A;letter-spacing:.02em;
+}
+.scratch-foil{
+  position:absolute;inset:0;width:100%;height:100%;
+  cursor:grab;touch-action:none;
+  transition:opacity .7s ease;
+}
+.scratch-foil:active{cursor:grabbing}
+.scratch-foil:focus-visible{outline:2px solid #8B1A2A;outline-offset:2px}
+.scratch.is-revealed .scratch-foil{opacity:0;pointer-events:none}
+.scratch.is-revealed .scratch-card{animation:scratch-pop .9s cubic-bezier(.2,.9,.3,1.3)}
+.scratch.is-revealed .scratch-date__main{animation:scratch-glow 2.4s ease-in-out .3s 2}
+.scratch-hint{
+  font-family:var(--f-body,sans-serif);
+  font-size:clamp(9px,2.4vw,11px);letter-spacing:.26em;text-transform:uppercase;
+  color:#8E6C1E;text-shadow:0 1px 6px rgba(255,246,220,.8);
+  animation:scratch-blink 2.2s ease-in-out infinite;
+}
+.scratch.is-revealed .scratch-hint{animation:none}
+@keyframes scratch-pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes scratch-glow{50%{text-shadow:0 0 18px rgba(231,201,122,.95)}}
+@keyframes scratch-blink{50%{opacity:.45}}
+
+.flower-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.flower-layer .flower,
+.flower-layer .petal{position:absolute;left:0;top:0;will-change:transform,opacity}
+.flower-layer .flower{line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.flower-layer .petal{border-radius:50% 0 50% 50%;box-shadow:inset -2px -2px 4px rgba(0,0,0,.12)}
