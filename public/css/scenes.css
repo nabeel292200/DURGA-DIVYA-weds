@@ -341,3 +341,31 @@ img.section-bg{
   opacity:1;transform:none;
 }
 .scene--hero.loaded.text-ready > .scroll-indicator{opacity:1}
+
+/* ============================================================
+   Portrait hero · place text around the dividers painted into
+   hero-alt.png (853×1844, object-fit:cover). --art-h is the
+   rendered image height; the top divider sits at 36% of it.
+   ============================================================ */
+@media (max-aspect-ratio: 3/4){
+  .scene--hero{ --art-h:max(100vh, 216.2vw); }
+  .scene--hero > .section-content{
+    grid-row:1 / -1;
+    justify-content:flex-start;
+    padding-top:calc(50vh - .14 * var(--art-h) + 12px);
+  }
+  .scene--hero > .hero-bless--top{
+    padding-top:calc(50vh - .19 * var(--art-h));
+  }
+  .scene--hero .hero-names{ font-size:clamp(30px,8.6vw,56px); }
+  .scene--hero .hero-names__amp{ margin:0; }
+  .scene--hero .scratch{ margin-top:16px; gap:5px; }
+  .scene--hero .scratch-card{ height:clamp(58px,15vw,84px); }
+}
+@media (max-aspect-ratio: 3/4){
+  /* hint goes under the lower divider (57.8% of the artwork) */
+  .scene--hero .scratch-hint{
+    position:absolute;left:0;right:0;text-align:center;
+    top:calc(50vh + .078 * var(--art-h) + 14px);
+  }
+}
